@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+studenthub.db
+studenthub.db-shm
+studenthub.db-wal
+app-run*.log
+wwwroot/uploads/students/*
+!wwwroot/uploads/students/.gitkeep
+.edge-test-profile*/
+tools/screenshot-assets/
+TestResults/

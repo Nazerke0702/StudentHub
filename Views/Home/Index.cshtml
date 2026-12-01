@@ -1,0 +1,5 @@
+﻿@{
+    ViewData["Title"] = "Басты бет";
+}
+<section class="hero"><div><span class="eyebrow">NAZERKE · 6-АПТА</span><h1>Студенттер туралы ақпарат — бір жерде</h1><p>StudentHub студент деректерін қауіпсіз басқаруға, жылдам іздеуге және ыңғайлы қарауға арналған.</p><div class="hero-actions">@if(User.Identity?.IsAuthenticated == true){<a asp-controller="Students" asp-action="Index" class="btn btn-primary btn-lg">Студенттерді көру</a>}else{<a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">Жүйеге кіру</a><a asp-controller="Account" asp-action="Register" class="btn btn-light btn-lg">Тіркелу</a>}</div></div><div class="hero-stat"><strong>16+</strong><span>тестілік студент</span><strong>3</strong><span>негізгі мүмкіндік</span></div></section>
+<section class="feature-grid"><article><span>01</span><h2>Жылдам іздеу</h2><p>Аты, тегі және мамандығы бойынша серверлік іздеу.</p></article><article><span>02</span><h2>Ыңғайлы беттеу</h2><p>Әр бетте бес жазба және тұрақты сұрыптау.</p></article><article><span>03</span><h2>Қауіпсіз аватар</h2><p>Форматы, өлшемі және мазмұны тексерілетін жүктеу.</p></article></section>

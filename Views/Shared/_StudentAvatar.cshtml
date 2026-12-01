@@ -1,0 +1,13 @@
+@model Student
+@{
+    var initials = $"{Model.FirstName.FirstOrDefault()}{Model.LastName.FirstOrDefault()}".ToUpperInvariant();
+    var css = ViewData["AvatarClass"] as string ?? "avatar";
+}
+@if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+{
+    <img src="@Model.ProfileImagePath" class="@css" alt="@Model.FirstName @Model.LastName аватары" />
+}
+else
+{
+    <span class="@css avatar-fallback" aria-label="Аватар жоқ">@initials</span>
+}

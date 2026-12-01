@@ -1,0 +1,58 @@
+@model StudentListViewModel
+@{
+    ViewData["Title"] = "Студенттер";
+}
+<div class="page-heading">
+    <div><span class="eyebrow">STUDENTHUB</span><h1>Студенттер</h1><p>Университет студенттерінің бірыңғай тізімі</p></div>
+    @if (User.IsInRole("Admin")) { <a asp-action="Create" class="btn btn-primary">+ Студент қосу</a> }
+</div>
+
+<section class="card-panel search-panel">
+    <form asp-action="Index" method="get" class="search-form">
+        <label for="searchString" class="visually-hidden">Студентті іздеу</label>
+        <input id="searchString" name="searchString" value="@Model.SearchString" class="form-control" placeholder="Аты, тегі немесе мамандығы бойынша іздеу" />
+        <button type="submit" class="btn btn-primary">Іздеу</button>
+        @if (!string.IsNullOrEmpty(Model.SearchString)) { <a asp-action="Index" class="btn btn-light">Тазарту</a> }
+    </form>
+</section>
+
+@if (Model.Students.Count == 0)
+{
+    <div class="empty-state"><div class="empty-icon">⌕</div><h2>Нәтиже табылмады</h2><p>Іздеу сөзін өзгертіп көріңіз немесе іздеуді тазалаңыз.</p></div>
+}
+else
+{
+    <div class="student-grid">
+    @foreach (var student in Model.Students)
+    {
+        <article class="student-card">
+            <div class="student-card-main">
+                <partial name="_StudentAvatar" model="student" />
+                <div><h2>@student.FirstName @student.LastName</h2><p class="specialty">@student.Specialty</p><span class="course-badge">@student.Course-курс</span></div>
+            </div>
+            <div class="student-meta">@student.Email</div>
+            <div class="student-actions">
+                <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-sm btn-outline-primary">Толығырақ</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@student.Id" class="btn btn-sm btn-light">Өңдеу</a>
+                    <a asp-action="Delete" asp-route-id="@student.Id" class="btn btn-sm btn-link text-danger">Жою</a>
+                }
+            </div>
+        </article>
+    }
+    </div>
+
+    <div class="result-summary">@Model.TotalCount студенттің @Model.FirstItemNumber–@Model.LastItemNumber аралығындағы жазбалары көрсетілуде.</div>
+    @if (Model.TotalPages > 1)
+    {
+        <nav aria-label="Беттер" class="pagination-wrap"><ul class="pagination">
+            <li class="page-item @(!Model.HasPreviousPage ? "disabled" : null)"><a class="page-link" asp-route-pageNumber="@(Model.CurrentPage - 1)" asp-route-searchString="@Model.SearchString">« Алдыңғы</a></li>
+            @for (var page = 1; page <= Model.TotalPages; page++)
+            {
+                <li class="page-item @(page == Model.CurrentPage ? "active" : null)"><a class="page-link" asp-route-pageNumber="@(page)" asp-route-searchString="@Model.SearchString">@(page)</a></li>
+            }
+            <li class="page-item @(!Model.HasNextPage ? "disabled" : null)"><a class="page-link" asp-route-pageNumber="@(Model.CurrentPage + 1)" asp-route-searchString="@Model.SearchString">Келесі »</a></li>
+        </ul></nav>
+    }
+}

@@ -1,0 +1,17 @@
+@model StudentFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger validation-summary"></div>
+<input asp-for="Id" type="hidden" />
+<div class="form-grid">
+    <div><label asp-for="FirstName" class="form-label"></label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger"></span></div>
+    <div><label asp-for="LastName" class="form-label"></label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger"></span></div>
+    <div class="wide"><label asp-for="Specialty" class="form-label"></label><input asp-for="Specialty" class="form-control" /><span asp-validation-for="Specialty" class="text-danger"></span></div>
+    <div><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div><label asp-for="Course" class="form-label"></label><select asp-for="Course" class="form-select"><option value="1">1-курс</option><option value="2">2-курс</option><option value="3">3-курс</option><option value="4">4-курс</option></select><span asp-validation-for="Course" class="text-danger"></span></div>
+</div>
+<div class="upload-box">
+    <div class="preview-shell">
+        <img id="imagePreview" src="@(Model.ExistingImagePath ?? "")" class="avatar avatar-large @(Model.ExistingImagePath is null ? "d-none" : "")" alt="Суретті алдын ала көру" />
+        <span id="previewPlaceholder" class="avatar avatar-large avatar-fallback @(Model.ExistingImagePath is not null ? "d-none" : "")">Фото</span>
+    </div>
+    <div><label asp-for="ProfileImage" class="form-label"></label><input asp-for="ProfileImage" class="form-control" type="file" accept="image/jpeg,image/png" /><div class="form-text">JPEG немесе PNG, ең көбі 2 МБ.</div><span asp-validation-for="ProfileImage" class="text-danger"></span></div>
+</div>

@@ -1,0 +1,5 @@
+@model StudentFormViewModel
+@{ ViewData["Title"] = "Студент қосу"; }
+<div class="narrow-page"><a asp-action="Index" class="back-link">← Тізімге оралу</a><div class="page-heading"><div><h1>Жаңа студент</h1><p>Студенттің негізгі деректерін толтырыңыз</p></div></div>
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card-panel form-panel"><partial name="_Form" model="Model" /><div class="form-actions"><a asp-action="Index" class="btn btn-light">Бас тарту</a><button class="btn btn-primary" type="submit">Сақтау</button></div></form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/avatar-preview.js" asp-append-version="true"></script> }

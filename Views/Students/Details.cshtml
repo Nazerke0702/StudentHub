@@ -1,0 +1,7 @@
+@model Student
+@{ ViewData["Title"] = "Студент профилі"; ViewData["AvatarClass"] = "avatar avatar-profile"; }
+<div class="narrow-page"><a asp-action="Index" class="back-link">← Студенттер тізімі</a><section class="profile-card">
+    <div class="profile-hero"><partial name="_StudentAvatar" model="Model" /><div><span class="course-badge">@Model.Course-курс</span><h1>@Model.FirstName @Model.LastName</h1><p>@Model.Specialty</p></div></div>
+    <dl class="profile-data"><div><dt>Электрондық пошта</dt><dd>@Model.Email</dd></div><div><dt>Мамандығы</dt><dd>@Model.Specialty</dd></div><div><dt>Курс</dt><dd>@Model.Course</dd></div><div><dt>Студент ID</dt><dd>#@Model.Id</dd></div></dl>
+    <div class="form-actions"><a asp-action="Index" class="btn btn-light">Тізімге оралу</a>@if(User.IsInRole("Admin")){<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Өңдеу</a>}</div>
+</section></div>

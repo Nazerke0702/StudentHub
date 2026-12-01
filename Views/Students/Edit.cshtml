@@ -1,0 +1,5 @@
+@model StudentFormViewModel
+@{ ViewData["Title"] = "Студентті өңдеу"; }
+<div class="narrow-page"><a asp-action="Details" asp-route-id="@Model.Id" class="back-link">← Профильге оралу</a><div class="page-heading"><div><h1>Студентті өңдеу</h1><p>Деректерді немесе аватарды жаңартыңыз</p></div></div>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="card-panel form-panel"><partial name="_Form" model="Model" /><div class="form-actions"><a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-light">Бас тарту</a><button class="btn btn-primary" type="submit">Өзгерістерді сақтау</button></div></form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/avatar-preview.js" asp-append-version="true"></script> }

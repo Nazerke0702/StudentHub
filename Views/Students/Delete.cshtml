@@ -1,0 +1,3 @@
+@model Student
+@{ ViewData["Title"] = "Студентті жою"; }
+<div class="narrow-page"><a asp-action="Details" asp-route-id="@Model.Id" class="back-link">← Профильге оралу</a><section class="card-panel danger-panel"><h1>Студентті жою</h1><p><strong>@Model.FirstName @Model.LastName</strong> жазбасын жойғыңыз келе ме? Бұл әрекетті кері қайтару мүмкін емес.</p><form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="form-actions"><a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-light">Бас тарту</a><button type="submit" class="btn btn-danger">Иә, жою</button></form></section></div>
